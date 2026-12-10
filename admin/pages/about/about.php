@@ -1,22 +1,75 @@
-<div class="page-heading">
+<?php
+include 'database/connection.php';
+
+require_once 'function/AboutFunction.php';
+
+if (isset($_POST['hapus'])) {
+    $id = $_POST['id'];
+    if (delete($id) > 0) {
+        echo "<script>
+            alert('Data berhasil dihapus!');
+            document.location.href = 'index.php?page=about';
+            </script>";
+    } else {
+        echo "<script>alert('Data gagal dihapus!');</script>";
+    }
+}
+?>
+<style>
+    th,
+    td {
+        text-align: center;
+    }
+</style>
+<div class="container-fluid px-3 px-lg-4 py-4">
+    <div class="page-heading">
         <div class="page-heading-copy">
             <span class="page-icon"><i class="bi bi-table" aria-hidden="true"></i></span>
             <div>
                 <p class="eyebrow mb-1">Data</p>
-                <h1 class="h3 mb-1">About</h1>
-                <p class="text-muted mb-0">Berisi data untuk halaman about personal profile</p>
+                <h1 class="h3 mb-1">About Section</h1>
+                <p class="text-muted mb-0">Use responsive, searchable tables for operational records.</p>
             </div>
         </div>
+
         <a class="btn btn-primary btn-md" href="index.php?page=about-tambah">Tambah Data</a>
     </div>
 
-          <section class="panel">
-            <div class="panel-header"><div><h2 class="h5 mb-1 section-title"><i class="bi bi-table" aria-hidden="true"></i><span>Advanced Table</span></h2><p class="text-muted mb-0">Searchable responsive table for orders and customer data.</p></div><input class="form-control form-control-sm table-search" type="search" placeholder="Search orders" data-table-search="ordersTable" aria-label="Search orders"></div>
-            <div class="table-responsive"><table class="table align-middle mb-0" id="ordersTable" data-searchable-table><thead><tr><th>Order</th><th>Product</th><th>Customer</th><th>Status</th><th>Amount</th><th>Date</th><th class="text-end">Action</th></tr></thead><tbody>
-              <tr><td class="fw-semibold">#HMD-2048</td><td><div class="table-media"><img class="product-thumb" src="../assets/images/ecommerce/product-1.jpg" alt="Wireless Headset"><span>Wireless Headset</span></div></td><td>Sarah Ahmed</td><td><span class="badge text-bg-success">Paid</span></td><td>$1,240</td><td>May 6, 2026</td><td class="text-end"><button class="btn btn-light btn-sm" type="button">View</button></td></tr>
-              <tr><td class="fw-semibold">#HMD-2047</td><td><div class="table-media"><img class="product-thumb" src="../assets/images/ecommerce/product-2.jpg" alt="Smart Watch"><span>Smart Watch</span></div></td><td>Rafi Khan</td><td><span class="badge text-bg-warning">Pending</span></td><td>$860</td><td>May 5, 2026</td><td class="text-end"><button class="btn btn-light btn-sm" type="button">View</button></td></tr>
-              <tr><td class="fw-semibold">#HMD-2046</td><td><div class="table-media"><img class="product-thumb" src="../assets/images/ecommerce/product-3.jpg" alt="Desk Lamp"><span>Desk Lamp</span></div></td><td>Nadia Islam</td><td><span class="badge text-bg-info">Shipped</span></td><td>$430</td><td>May 3, 2026</td><td class="text-end"><button class="btn btn-light btn-sm" type="button">View</button></td></tr>
-              <tr><td class="fw-semibold">#HMD-2045</td><td><div class="table-media"><img class="product-thumb" src="../assets/images/ecommerce/product-4.jpg" alt="Travel Backpack"><span>Travel Backpack</span></div></td><td>Mina Torres</td><td><span class="badge text-bg-danger">Failed</span></td><td>$220</td><td>May 2, 2026</td><td class="text-end"><button class="btn btn-light btn-sm" type="button">View</button></td></tr>
-            </tbody></table></div>
-          </section>
+    <section class="panel">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0" id="ordersTable" data-searchable-table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Judul</th>
+                        <th>Deskripsi</th>
+                        <th>Gambar</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    // fungsinya ngasih nomer yang berurutan dimulai dari 1
+                    $i = 1;
+                    $data = mysqli_query($conn, "SELECT * FROM about_section");
+                    while ($row = mysqli_fetch_assoc($data)) {
+                    ?>
+                        <tr>
+                            <td><?= $i++; ?></td>
+                            <td><?= $row['judul'] ?></td>
+                            <td><?= $row['deskripsi'] ?></td>
+                            <td><?= $row['gambar'] ?></td>
+                            <td class="d-flex justify-content-center">
+                                <a class="btn btn-warning btn-sm" href="index.php?page=about-update&id=<?= $row['id'] ?>"><i class="bi bi-pencil"></i></a>
+                                <form action="" method="post" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                    <input type="hidden" name="id" value="<?= $row['id'] ?>">
+                                    <button type="submit" name="hapus" class="btn btn-danger btn-sm ms-2"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
         </div>
+    </section>
+</div>
