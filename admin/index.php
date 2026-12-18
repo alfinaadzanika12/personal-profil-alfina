@@ -1,3 +1,12 @@
+<?php
+session_start();
+// Proteksi halaman jika belum lohin akan otomatis ke halaman login
+if (!isset($_SESSION['login'])) {
+    header("location: pages/login/index.php");
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -66,6 +75,8 @@
             case 'contact':
                 include 'pages/contact/contact.php';
                 break;
+                default:
+                include 'pages/dashboard.php';
         }
         ?>
     </main>
